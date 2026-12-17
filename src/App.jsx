@@ -22,6 +22,7 @@ import DetailToggleSample from "./samples/DetailToggleSample";
 import TagifyInputSample from "./samples/TagifyInputSample";
 import DataTableSample from "./samples/DataTableSample";
 import HeaderSample from "./samples/HeaderSample";
+import TypographySample from "./samples/TypographySample";
 
 function App() {
 
@@ -31,6 +32,20 @@ function App() {
         <span className="guide__eyebrow">Meritz Component Guide</span>
         <h1>컴포넌트 가이드</h1>
       </header>
+
+      <GuideSection
+        sourceFile="TypographySample.jsx"
+        title="타이포그라피"
+        propRows={[
+          ["as", "string", "\"p\"", "렌더링할 HTML 태그. p, em, h1, h2, span 등 지정"],
+          ["fontSize", "number / string", "16", "글자 크기. 숫자는 px 단위, 문자열은 CSS 값 사용"],
+          ["fontWeight", "number / string", "400", "글자 굵기"],
+          ["lineHeight", "number / string", "20", "줄 높이. 숫자는 px 단위, 문자열은 CSS 값 사용"],
+          ["children / className / style", "ReactNode / string / object", "미지정 / \"\" / 미지정", "문구와 추가 클래스 및 스타일"],
+        ]}
+      >
+        <TypographySample />
+      </GuideSection>
 
       <GuideSection
         sourceFile="ButtonSample.jsx"
