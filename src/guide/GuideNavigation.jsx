@@ -1,9 +1,10 @@
-import { Children, cloneElement, isValidElement, useId } from 'react';
+import { Children, cloneElement, isValidElement, useId, useState } from 'react';
 import GuideSection from './GuideSection';
 
 // 20261215 App.jsx의 GuideSection 제목과 순서로 메뉴를 자동 생성합니다.
 export default function GuideNavigation({ children }) {
   const prefix = useId();
+  const [activeKey, setActiveKey] = useState(null);
   const items = Children.toArray(children);
   const sections = items.filter((child) => isValidElement(child) && child.type === GuideSection);
   const anchors = new Map(sections.map((section, index) => [section.key, `${prefix}-sample-${index}`]));
@@ -13,7 +14,24 @@ export default function GuideNavigation({ children }) {
       <nav className="guide-topnav" aria-label="샘플 바로가기">
         <div className="guide-topnav__items" tabIndex={0} aria-label="가로로 스크롤하여 전체 메뉴 보기">
           {sections.map((section) => (
-            <a key={section.key} href={`#${anchors.get(section.key)}`}>{section.props.title}</a>
+            <a
+              key={section.key}
+              href={`#${anchors.get(section.key)}`}
+              className={activeKey === section.key ? 'active' : undefined}
+              aria-current={activeKey === section.key ? 'location' : undefined}
+              onClick={(event) => {
+                setActiveKey(section.key);
+                const link = event.currentTarget;
+                const container = link.parentElement;
+                const linkRect = link.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+                container.scrollTo({
+                  left: container.scrollLeft + linkRect.left - containerRect.left
+                    - container.clientLeft - (container.clientWidth - linkRect.width) / 2,
+                  behavior: 'instant',
+                });
+              }}
+            >{section.props.title}</a>
           ))}
         </div>
       </nav>

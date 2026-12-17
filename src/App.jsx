@@ -33,6 +33,7 @@ function App() {
       </header>
 
       <GuideSection
+        sourceFile="ButtonSample.jsx"
         title="버튼"
         propRows={[
           ["varient", "string", "\"primary\"", "primary, line, ghost 등 실제 스타일은 아래 샘플 참고"],
@@ -48,6 +49,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="IconButtonSample.jsx"
         title="아이콘버튼"
         propRows={[
           ["icon / children", "ReactNode / string", "미지정", "아이콘과 화면 낭독기용 버튼 이름"],
@@ -60,6 +62,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonAlertDialogSample.jsx"
         title="얼럿 팝업"
         propRows={[
           ["open", "boolean", "미지정", "부모에서 관리하는 열림 상태"],
@@ -78,6 +81,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonBottomDialogSample.jsx"
         title="바텀 팝업"
         propRows={[
           ["open", "boolean", "미지정", "부모에서 관리하는 열림 상태"],
@@ -95,6 +99,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonBottomDialogSample2.jsx"
         title="바텀 팝업(선택목록)"
         propRows={[
           ["open", "boolean", "미지정", "부모에서 관리하는 열림 상태"],
@@ -112,6 +117,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonDropDownSample.jsx"
         title="드롭다운"
         propRows={[
           ["items", "Array<{value: string, label: ReactNode}>", "[]", "선택 항목"],
@@ -123,6 +129,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonFullDialogSample.jsx"
         title="풀팝업"
         propRows={[
           ["open", "boolean", "미지정", "부모에서 관리하는 열림 상태"],
@@ -137,6 +144,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonPopOverSample.jsx"
         title="팝오버"
         propRows={[
           ["trigger", "ReactElement", "미지정", "호출 버튼"],
@@ -149,6 +157,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonTabsSample.jsx"
         title="탭"
         propRows={[
           ["tabs", "{value, label, content, disabled?, isNew?}[]", "내장 예제 배열", "탭과 본문"],
@@ -161,6 +170,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="CommonTopDialogSample.jsx"
         title="탑 팝업"
         propRows={[
           ["open", "boolean", "미지정", "부모에서 관리하는 열림 상태"],
@@ -175,6 +185,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="DatepickerSample.jsx"
         title="데이트피커"
         propRows={[
           ["type", "\"single\" | \"range\" | \"inline\"", "\"single\"", "단일 / 범위 / 달력 직접 표시"],
@@ -187,6 +198,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="HeaderSample.jsx"
         title="헤더"
         propRows={[
           ["title", "ReactNode", "미지정", "MainHeader / SubHeader의 제목. em 요소로 제목 일부 강조 가능"],
@@ -199,6 +211,7 @@ function App() {
 
 
       <GuideSection
+        sourceFile="InputSample.jsx"
         title="입력박스"
         propRows={[
           ["value / onChange", "string / (event) => void", "미지정", "onChange={(e) => setValue(e.target.value)}"],
@@ -217,6 +230,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="TagifyInputSample.jsx"
         title="태그 입력"
         propRows={[
           ["title", "ReactNode", "\"참조자 (선택)\"", "헤더 문구. 빈 값을 지정하면 숨김"],
@@ -231,6 +245,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="MailToggleSample.jsx"
         title="MailToggle"
         propRows={[
           ["open", "boolean", "미지정", "상세 정보 펼침 상태입니다. useState(false)의 상태를 전달하세요."],
@@ -241,6 +256,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="AttachToggleSample.jsx"
         title="AttachToggle"
         propRows={[
           ["open", "boolean", "미지정", "전체 첨부 목록 펼침 상태입니다. useState(false)의 상태를 전달하세요."],
@@ -251,6 +267,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="DetailToggleSample.jsx"
         title="DetailToggle"
         propRows={[
           ["open", "boolean", "미지정", "외부에서 필터 펼침 상태를 제어할 때 지정합니다. 생략하면 자체 동작합니다."],
@@ -264,6 +281,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="NoticeSample.jsx"
         title="공지사항"
         propRows={[
           ["title", "ReactNode", "미지정", "선택적 안내 제목"],
@@ -275,6 +293,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="ScheduleCardSample.jsx"
         title="스케줄카드"
         propRows={[
           ["schItems", "Array<{id, subject, lists, isModifier?, isLink?}>", "[]", "lists는 {id, tit, txt} 배열. 빈 배열이면 빈 상태 표시"],
@@ -285,6 +304,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="SelectionSample.jsx"
         title="선택 요소"
         propRows={[
           ["items", "{id, label?, hidden?, checked?}[]", "[]", "고유 id와 라벨 제공. label이 없으면 hidden으로 접근 가능한 이름 지정"],
@@ -307,6 +327,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="TimepickerSample.jsx"
         title="타임피커"
         propRows={[
           ["type", "\"single\" | \"rangeSingle\"", "\"rangeSingle\"", "단일 / 범위 선택"],
@@ -318,6 +339,7 @@ function App() {
       </GuideSection>
 
       <GuideSection
+        sourceFile="DataTableSample.jsx"
         title="데이터 테이블"
         propRows={[
           ["caption", "string", "미지정", "표의 내용을 설명하는 제목"],

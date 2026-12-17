@@ -56,7 +56,7 @@ html { scroll-behavior: auto; }
     white-space: nowrap;
     text-decoration: none;
 }
-.guide-topnav a:hover, .guide-topnav a:focus-visible {
+.guide-topnav a:hover, .guide-topnav a:focus-visible, .guide-topnav a.active {
     background: #fcece7;
     color: #c3321f;
 }

@@ -1,0 +1,6 @@
+.action { flex-shrink: 0; text-align: right; }
+.trigger { padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #444; font: inherit; font-size: 13px; cursor: pointer; }
+.trigger:hover { background: #fcece7; color: #c3321f; }
+.trigger:focus-visible { outline: 2px solid #569cd6; outline-offset: 2px; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.message { max-width: 260px; margin: 6px 0 0; color: #c3321f; font-size: 12px; }
