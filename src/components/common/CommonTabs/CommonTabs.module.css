@@ -1,0 +1,111 @@
+@charset "utf-8";
+
+.Root {
+    width: 100%;
+    min-width: 0;
+}
+
+.List {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 24px 20px;
+    overflow: hidden;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.Scrollable {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.Scrollable::-webkit-scrollbar {
+    display: none;
+}
+
+.Trigger {
+    display: inline-flex;
+    /* flex: 0 0 auto; */
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    /* 최소 두글자 */
+    min-width: 58px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 12px;
+    color: #222;
+    background: #f6f6f6;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 100%;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.Trigger[data-state="active"] {
+    background: #222;
+}
+
+.Trigger[data-state="active"] span {
+    color: #fff;
+}
+
+
+.new {
+    position: relative;
+}
+
+.new::after {
+    content: "새글";
+    position: absolute;
+    top: -3px;
+    right: -6px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ef3b24;
+    overflow: hidden;
+    color: transparent;
+}
+
+.Trigger:hover:not([data-state="active"]):not(:disabled) {
+    background: #ebebeb;
+}
+
+.Scrollable .Trigger {
+    flex: 0 0 auto;
+}
+
+
+/* pc전용 .Trigger:focus-visible {
+    outline: 2px solid #306ef4;
+    outline-offset: 2px;
+} */
+
+.Trigger:disabled {
+    color: #aaa;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.Content {
+    padding: 20px;
+    color: #222;
+    background: #fff;
+}
+
+/* pc전용 .Content:focus-visible {
+    outline: 2px solid #306ef4;
+    outline-offset: -2px;
+} */

@@ -1,0 +1,399 @@
+@charset "utf-8";
+
+.root {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.root :global(.react-datepicker-wrapper),
+.root :global(.react-datepicker__input-container),
+.root :global(.react-datepicker__tab-loop) {
+    width: 100%;
+}
+
+.inputWrap {
+    position: relative;
+    width: 100%;
+}
+
+.input {
+    width: 100%;
+    height: 48px;
+    padding: 0 48px 0 16px;
+    border: 1px solid #222;
+    border-radius: 8px;
+    color: #222;
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    box-sizing: border-box;
+    outline: none;
+    cursor: pointer;
+}
+
+.input:focus {
+    box-shadow: 0 0 0 1px #222;
+}
+
+.input:disabled {
+    color: #aaa;
+    border-color: #ddd;
+    background: #f6f6f6;
+    cursor: not-allowed;
+}
+
+.calendarButton {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    color: #222;
+    background: transparent;
+    place-items: center;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.calendarButton svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+.popper {
+    z-index: 1200;
+    width: 100% !important;
+    padding-top: 4px !important;
+    box-sizing: border-box;
+}
+
+.popper :global(.react-datepicker__triangle) {
+    display: none;
+}
+
+.popper :global(.react-datepicker),
+.popper :global(.react-datepicker__month-container) {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.calendar {
+    width: 100%;
+    min-width: 260px;
+    padding: 14px 14px 16px;
+    border: 1px solid #222;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: none;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.calendar :global(.react-datepicker__header) {
+    margin-bottom: 12px;
+    padding: 0;
+    border: 0;
+    background: #fff;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 28px;
+    margin-bottom: 8px;
+}
+
+.currentMonth,
+.monthActions {
+    display: flex;
+    align-items: center;
+}
+
+.currentMonth {
+    gap: 12px;
+}
+
+.dateSelect {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 4px;
+    cursor: pointer;
+}
+
+.dateSelect select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.dateSelectLabel {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 64px;
+    padding-right: 28px;
+    color: #222;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    box-sizing: border-box;
+}
+
+.dateSelectLabel::after {
+    position: absolute;
+    top: calc(50% - 8px);
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #777;
+    border-bottom: 2px solid #777;
+    transform: rotate(45deg);
+    content: "";
+}
+
+.monthActions {
+    gap: 2px;
+}
+
+.monthActions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: 2px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.monthActions button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.navIcon {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid #222;
+    border-right: 1.5px solid #222;
+}
+
+.prevIcon {
+    transform: rotate(-135deg);
+}
+
+.nextIcon {
+    transform: rotate(45deg);
+}
+
+.calendar :global(.react-datepicker__month-container) {
+    float: none;
+}
+
+.calendar :global(.react-datepicker__month) {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.slidePrev :global(.react-datepicker__month) {
+    animation: month-from-left 260ms cubic-bezier(.22, .8, .3, 1);
+}
+
+.slideNext :global(.react-datepicker__month) {
+    animation: month-from-right 260ms cubic-bezier(.22, .8, .3, 1);
+}
+
+@keyframes month-from-left {
+    from {
+        opacity: .25;
+        transform: translateX(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes month-from-right {
+    from {
+        opacity: .25;
+        transform: translateX(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.calendar :global(.react-datepicker__day-names),
+.calendar :global(.react-datepicker__week) {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+}
+
+.calendar :global(.react-datepicker__day-names) {
+    height: 32px;
+    margin-bottom: 5px;
+}
+
+.calendar :global(.react-datepicker__day-name),
+.calendar :global(.react-datepicker__day) {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #222;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 28px;
+    place-items: center;
+    box-sizing: border-box;
+}
+
+.calendar :global(.react-datepicker__day-name:first-child),
+.sunday {
+    color: #ef3b24 !important;
+}
+
+.calendar :global(.react-datepicker__day-name:last-child),
+.saturday {
+    color: #1686d9 !important;
+}
+
+.calendar :global(.react-datepicker__day:not(.react-datepicker__day--selected):not(.react-datepicker__day--keyboard-selected):not(.react-datepicker__day--in-range):not(.react-datepicker__day--range-start):not(.react-datepicker__day--range-end):hover) {
+    width: 28px;
+    height: 28px;
+    margin: 0 auto;
+    border-radius: 50%;
+    color: inherit;
+    background: #f6f6f6;
+}
+
+.calendar :global(.react-datepicker__day--selected),
+.calendar :global(.react-datepicker__day--keyboard-selected),
+.calendar :global(.react-datepicker__day--range-start),
+.calendar :global(.react-datepicker__day--range-end) {
+    width: 28px;
+    height: 28px;
+    margin: 0 auto;
+    border-radius: 50%;
+    color: #fff !important;
+    background: #ef3b24 !important;
+}
+
+.calendar :global(.react-datepicker__day--selected:hover),
+.calendar :global(.react-datepicker__day--keyboard-selected:hover),
+.calendar :global(.react-datepicker__day--range-start:hover),
+.calendar :global(.react-datepicker__day--range-end:hover) {
+    border-radius: 50%;
+    color: #fff !important;
+    background: #ef3b24 !important;
+}
+
+.calendar :global(.react-datepicker__day--in-range),
+.calendar :global(.react-datepicker__day--in-selecting-range) {
+    color: #222;
+    background: #ffe8e4;
+}
+
+.calendar :global(.react-datepicker__day--range-start),
+.calendar :global(.react-datepicker__day--range-end) {
+    border-radius: 50%;
+    color: #fff !important;
+    background: #ef3b24 !important;
+}
+
+.calendar :global(.react-datepicker__day--outside-month) {
+    color: #aaa !important;
+}
+
+.calendar :global(.react-datepicker__day--disabled) {
+    color: #ccc !important;
+    cursor: not-allowed;
+}
+
+.marker {
+    position: relative;
+}
+
+.marker::after {
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ef3b24;
+    transform: translateX(-50%);
+    content: "";
+}
+
+.inline {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    padding: 24px 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.inline .calendar,
+.inline :global(.react-datepicker),
+.inline :global(.react-datepicker__month-container) {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    border: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 360px) {
+    .calendar {
+        min-width: 0;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .dateSelectLabel {
+        min-width: 56px;
+        padding-right: 20px;
+        font-size: 16px;
+    }
+
+    .dateSelectLabel::after {
+        width: 8px;
+        height: 8px;
+    }
+}

@@ -1,0 +1,44 @@
+@charset 'utf-8';
+
+.dataTable {
+    border-top: 1px solid #222;
+}
+
+thead th {
+    background: #f6f6f6;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 700;
+    border-left: 1px solid #e0e0e0;
+}
+
+thead tr th:first-child {
+    border-left: 0;
+}
+
+.dataTable tbody td {
+    text-align: center;
+    height: 60px;
+    padding: 0;
+    box-sizing: border-box;
+    vertical-align: middle;
+    line-height: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    border-left: 1px solid #e0e0e0;
+}
+
+tbody tr:first-child td {
+    border-top: 1px solid #e0e0e0;
+}
+
+tbody tr td:first-child {
+    border-left: 0;
+}
+
+.read td {
+    color: #949494;
+}
+
+.status {
+    white-space: pre-line;
+}

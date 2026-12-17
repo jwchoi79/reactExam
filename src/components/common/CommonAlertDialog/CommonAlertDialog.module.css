@@ -1,0 +1,160 @@
+@charset "utf-8";
+
+.triggerButton {
+    min-width: 88px;
+    min-height: 40px;
+    padding: 0 var(--q-space-m-large);
+    color: var(--q-gray-000);
+    font-size: var(--q-font-size-caption-l);
+    font-weight: var(--q-font-weight-semibold);
+    background-color: var(--q-gray-900);
+    border-radius: var(--q-radius-s-small);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: var(--q-overlay-b);
+    animation: overlay-show 150ms ease-out;
+}
+
+.content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1001;
+    width: 100%;
+    max-width: 327px;
+    padding: 56px 32px 32px;
+    background-color: var(--q-gray-000);
+    border-radius: var(--q-radius-s-medium);
+    box-shadow: var(--q-shadow-a);
+    transform: translate(-50%, -50%);
+    animation: content-show 150ms ease-out;
+}
+
+.content:focus {
+    outline: none;
+}
+
+.icon {
+    position: absolute;
+    top: -24px;
+    left: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    color: var(--q-gray-000);
+    font-size: 25px;
+    font-weight: var(--q-font-weight-bold);
+    line-height: 1;
+    border-radius: 50%;
+    background-color: #000;
+    /* 나중에 삭제 */
+}
+
+.icon.warning {}
+
+.icon.error {}
+
+.icon.info {}
+
+.icon.check {}
+
+.title {
+    color: var(--q-gray-900);
+    font-size: var(--q-font-size-title-s);
+    font-weight: var(--q-font-weight-bold);
+    line-height: var(--q-lh-title-s-auto);
+    white-space: pre-line;
+}
+
+.title em {
+    color: var(--q-primary-600);
+    font-style: normal;
+}
+
+.description {
+    margin-top: 16px;
+    color: var(--q-gray-600);
+    font-size: 14px;
+    font-weight: var(--q-font-weight-regular);
+    line-height: 19px;
+    white-space: pre-line;
+}
+
+.contentArea {
+    margin-top: var(--q-space-m-large);
+}
+
+.footer {
+    display: flex;
+    gap: var(--q-space-m-small);
+    padding-top: 32px;
+    margin-top: 8px;
+}
+
+.cancelButton,
+.confirmButton {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 var(--q-space-m-medium);
+    font-size: var(--q-font-size-caption-m);
+    font-weight: var(--q-font-weight-semibold);
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.cancelButton {
+    color: var(--q-gray-900);
+    background-color: var(--q-gray-000);
+    border: var(--q-stroke-1) solid var(--q-gray-300);
+    flex: 1 1 94px;
+}
+
+.confirmButton {
+    color: var(--q-gray-000);
+    background-color: var(--q-gray-900);
+    flex: 2 1 160px;
+}
+
+.triggerButton:focus-visible,
+.cancelButton:focus-visible,
+.confirmButton:focus-visible {
+    outline: 2px solid var(--q-blue-600);
+    outline-offset: 2px;
+}
+
+@keyframes overlay-show {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes content-show {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .overlay,
+    .content {
+        animation: none;
+    }
+}

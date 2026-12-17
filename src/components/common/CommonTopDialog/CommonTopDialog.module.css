@@ -1,0 +1,166 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    /* z-index: 1000; */
+    /* background: var(--q-overlay-b, rgba(0, 0, 0, 0.55)); */
+}
+
+.overlay[data-state="open"] {
+    animation: overlay-show 160ms ease-out;
+}
+
+.overlay[data-state="closed"] {
+    animation: overlay-hide 160ms ease-in;
+}
+
+.content {
+    position: fixed;
+    right: 0;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #222;
+}
+
+.content[data-state="open"] {
+    animation: content-show 200ms ease-out;
+}
+
+.content[data-state="closed"] {
+    animation: content-hide 200ms ease-in;
+}
+
+.header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+}
+
+.heading {
+    min-width: 0;
+}
+
+.title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 100%;
+    color: #fff;
+}
+
+.closeButton {
+    position: relative;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+}
+
+.closeButton span::before,
+.closeButton span::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 1.5px;
+    background: #fff;
+    content: "";
+}
+
+.closeButton span::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.closeButton span::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 16px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.footer {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 9px;
+    padding: 8px 24px max(24px, env(safe-area-inset-bottom));
+    background: #222;
+}
+
+.footer[data-ratio="1-1"] {
+    grid-template-columns: 1fr 1fr;
+}
+
+.footer[data-ratio="1-1-1"] {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.footer[data-ratio="1-2"] {
+    grid-template-columns: 1fr 2fr;
+}
+
+.footer button {
+    width: 100%;
+    min-width: 0;
+    background-color: #fff;
+    color: #222;
+    border: 0;
+}
+
+@keyframes overlay-show {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes overlay-hide {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes content-show {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes content-hide {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .overlay,
+    .content {
+        animation: none;
+    }
+}

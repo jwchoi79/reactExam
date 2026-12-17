@@ -1,0 +1,150 @@
+@charset "utf-8";
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+/*
+26px xxs
+40px xs
+44px sm
+48px md
+56px lg
+높이, 좌우안쪽여백, 글자크기 및 줄간, 둥글기, 내부아이콘크기 및 간격
+*/
+
+.xxs {
+    height: 26px;
+    border-radius: 80px;
+    padding: 0 12px;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.xs {
+    height: 40px;
+    border-radius: 12px;
+    padding: 0 24px;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.sm {
+    height: 44px;
+    border-radius: 12px;
+    padding: 0 20px 0 16px;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.md {
+    height: 48px;
+    border-radius: 12px;
+    padding: 0 24px;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.lg {
+    height: 56px;
+    border-radius: 12px;
+    padding: 0 24px;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 24px;
+}
+
+/* primary
+secondary
+soft
+line
+ghost
+special
+accent 
+배경색, 글자색, 테두리, 호버/비활성
+*/
+
+.primary {
+    color: #fff;
+    border: 0;
+    background: linear-gradient(90deg, #F58229 0%, #EF3B24 100%);
+}
+
+
+.secondary {
+    color: #fff;
+    border: 0;
+    background: #222;
+}
+
+.soft {
+    color: #222;
+    border: 0;
+    background: #F6F6F6;
+}
+
+.line {
+    color: #222;
+    border: 2px solid #222;
+}
+
+.ghost {
+    color: #666;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+}
+
+.special {
+    color: #fff;
+    border: 0;
+    background: linear-gradient(90deg, #F77E55 0%, #F36E62 22%, #5153DD 72%, #43D2D2 100%);
+    box-shadow: 3px 3px 4px 0px rgba(0, 0, 0, 0.03);
+}
+
+.accent {
+    color: #306EF4;
+    border: 1px solid #306EF4;
+}
+
+.label {
+    color: inherit;
+    font-size: inhert;
+}
+
+.line.xxs {
+    border-width: 1px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+    font-size: 14px;
+    line-height: 20px;
+    border-radius: 32px;
+    color: #fff;
+    background: #222;
+}
+
+.secondary .chip {
+    color: #222;
+    background: #fff;
+}
+
+.icon {
+    display: inline-flex;
+    color: inherit;
+}

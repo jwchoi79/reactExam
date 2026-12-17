@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 1. Tagify CSS 및 JS 불러오기 (CDN) -->
+<link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    padding: 30px;
+  }
+
+  .container {
+    width: 360px;
+  }
+
+  /* 상단 헤더 */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .header-title { color: #888; font-size: 14px; }
+  .search-btn {
+    background-color: #f4f4f4;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+  }
+
+  /* 2. Tagify 외곽 박스 커스텀 */
+  .tagify {
+    --tags-border-color: #e0e0e0;
+    --tags-hover-border-color: #ccc;
+    --tags-focus-border-color: #bbb;
+    
+    /* 개별 태그 스타일 (둥근 회색 알약 모양) */
+    --tag-bg: #f3f3f3;
+    --tag-hover: #eaeaea;
+    --tag-text-color: #333;
+    --tag-border-radius: 999px;
+    --tag-pad: 6px 12px;
+    --tag-inset-shadow-size: 0;
+    
+    /* 삭제(X) 버튼 스타일 */
+    --tag-remove-btn-color: #999;
+    --tag-remove-btn-bg--hover: transparent;
+
+    border-radius: 16px;
+    padding: 10px;
+    height: 115px;
+    overflow-y: auto;
+    align-content: flex-start;
+  }
+
+  /* 스크롤바 커스텀 */
+  .tagify::-webkit-scrollbar { width: 4px; }
+  .tagify::-webkit-scrollbar-thumb { background-color: #d6d6d6; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <span class="header-title">참석자</span>
+    <button type="button" class="search-btn">검색</button>
+  </div>
+
+  <!-- 기존 input 태그 하나만 있으면 됨 -->
+  <input id="attendees" value="김메리, 홍길동, 박에코, 김타타, 최인디, 홍율, 정라라라라, 최코코" />
+</div>
+
+<script>
+  const input = document.querySelector('#attendees');
+  
+  // 3. Tagify 초기화
+  const tagify = new Tagify(input, {
+    duplicates: false,       // 중복 이름 방지
+    addTagOnBlur: true,      // 다른 곳 터치(포커스 아웃) 시 자동 태그 생성 (기본값 true)
+    editTags: false,         // 태그 더블클릭 수정 비활성화 (필요시 true)
+    
+    // 우측 '검색' 버튼 연동용 자동완성 후보 목록 (필요 없으면 삭제 가능)
+    // whitelist: ["김메리", "홍길동", "박에코", "김타타", "최인디", "홍율", "정라라라라", "최코코", "이영희", "박철수"],
+    dropdown: {
+      enabled: 0,            // 0이면 포커스 시 바로 목록 표시, 1이면 1글자 이상 입력 시 표시
+      closeOnSelect: false
+    }
+  });
+
+  // 예시: '검색' 버튼 클릭 시 드롭다운 목록 열기
+  document.querySelector('.search-btn').addEventListener('click', () => {
+    tagify.dropdown.show();
+  });
+</script>
+
+</body>
+</html>

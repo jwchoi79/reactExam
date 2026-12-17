@@ -1,0 +1,115 @@
+@charset "utf-8";
+
+.mail-list {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid #222;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 78px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8e8e8;
+    box-sizing: border-box;
+}
+
+.item> :first-child {
+    flex-shrink: 0;
+}
+
+.details {
+    flex: 1;
+    min-width: 0;
+}
+
+.meta,
+.bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.meta {
+    justify-content: space-between;
+    margin-bottom: 6px;
+    color: #777;
+    font-size: 0.875rem;
+    line-height: 18px;
+    color: #666;
+}
+
+.member {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.date {
+    flex-shrink: 0;
+    color: #666;
+}
+
+.subject {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #222;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+    color: #555;
+}
+
+.star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: 0;
+    background: transparent;
+    color: #ddd;
+    cursor: pointer;
+}
+
+.starred {
+    color: #ef3b24;
+}
+
+.read .subject {
+    color: #949494;
+    font-weight: 400;
+}
+
+.read .member,
+.read .date {
+    color: #949494;
+}
+
+/* .subject:focus-visible,
+.star:focus-visible {
+    outline: 2px solid #ef3b24;
+    outline-offset: 2px;
+    border-radius: 2px;
+} */

@@ -1,0 +1,186 @@
+@charset 'utf-8';
+
+/* fonts */
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 900;
+    src: url('@/assets/fonts/Pretendard-Black.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 800;
+    src: url('@/assets/fonts/Pretendard-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 700;
+    src: url('@/assets/fonts/Pretendard-Bold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 600;
+    src: url('@/assets/fonts/Pretendard-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 500;
+    src: url('@/assets/fonts/Pretendard-Medium.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 400;
+    src: url('@/assets/fonts/Pretendard-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 300;
+    src: url('@/assets/fonts/Pretendard-Light.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 200;
+    src: url('@/assets/fonts/Pretendard-ExtraLight.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 100;
+    src: url('@/assets/fonts/Pretendard-Thin.woff2') format('woff2');
+}
+
+* {
+    font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, Helvetica, sans-serif;
+    font-style: normal;
+    color: #222;
+    border: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    /* outline: 0; */
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: 0;
+    background: #fff;
+    -webkit-text-size-adjust: none;
+    -webkit-overflow-scrolling: auto;
+    scroll-behavior: smooth;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+input,
+button,
+select,
+textarea {
+    -webkit-appearance: none;
+    -webkit-border-radius: 0;
+    border-radius: 0;
+}
+
+button {
+    font-size: inherit;
+    line-height: normal;
+    background: none;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+
+caption {
+    width: 0;
+    height: 0;
+    font-size: xx-small;
+    line-height: 0;
+    text-indent: -9999px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+textarea {
+    display: block;
+}
+
+a,
+a:hover,
+a:active,
+a:visited,
+a:link,
+a:focus {
+    color: inherit;
+    text-decoration: none;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+ol,
+ul,
+dl,
+li,
+dt,
+dd {
+    position: relative;
+    display: block;
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+}
+
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.mgt40 {
+    margin-top: 40px !important;
+}

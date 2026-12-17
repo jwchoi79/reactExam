@@ -1,0 +1,133 @@
+@charset "utf-8";
+
+.mail-toggle-wrap {
+    background: #f6f6f6;
+    border-radius: 16px;
+    padding: 24px 20px;
+    position: relative;
+}
+
+.mail-toggle-wrap>button {
+    background: #f6f6f6;
+    padding: 0;
+    width: auto;
+    height: auto;
+    position: absolute;
+    right: 20px;
+    z-index: 2;
+}
+
+.mail-toggle-wrap>button.active {
+    transform: rotate(-180deg);
+}
+
+.mail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mail-list li {
+    display: flex;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.mail-list li .tit {
+    flex: 0 0 72px;
+    color: #666;
+}
+
+
+.mail-list li .txt {
+    flex: 1;
+    color: #222;
+}
+
+.mail-list li:first-child .txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: calc(100% - 96px);
+}
+
+.attach-toggle-wrap {
+    /* 20261215 ???? ?? ??? ?? ?? ?? */
+    position: relative;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 24px 20px;
+}
+
+.attach-toggle-wrap>button {
+    padding: 0;
+    width: auto;
+    height: auto;
+    position: absolute;
+    right: 20px;
+    z-index: 2;
+}
+
+.attach-toggle-wrap>button.active {
+    transform: rotate(-180deg);
+}
+
+.attach-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.attach-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-tit {
+    font-size: 18px;
+    font-weight: 700;
+
+}
+
+.header-txt {
+    font-size: 15px;
+    color: #666;
+}
+
+.attach-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.attach-list li button {
+    background: none;
+    color: #222;
+    font-size: 15px;
+    font-weight: 400;
+    height: auto;
+    padding: 0;
+    position: relative;
+    display: flex;
+    gap: 8px;
+}
+
+.attach-list li button::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+}
+
+.attach-list li button.word::before {
+    background-color: blue;
+}
+
+.attach-list li button.ppt::before {
+    background-color: orange;
+}
+
+.attach-list li button.excel::before {
+    background-color: green;
+}

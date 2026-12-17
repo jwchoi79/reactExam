@@ -1,0 +1,10 @@
+@charset 'utf-8';
+
+button.active {
+    background: #222;
+    border-color: #222;
+}
+
+button.active svg path {
+    color: #fff;
+}

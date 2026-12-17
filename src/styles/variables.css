@@ -1,0 +1,230 @@
+@charset 'utf-8';
+
+/* 색상, 폰트, 간격 변수 */
+:root {
+    /* Primary */
+    --q-primary-000: #FEF3F2;
+    --q-primary-050: #FCEEEC;
+    --q-primary-100: #FBE4E0;
+    --q-primary-200: #FCD9D5;
+    --q-primary-300: #FFC5BB;
+    --q-primary-400: #FFA292;
+    --q-primary-500: #F26755;
+    --q-primary-600: #EF3B24;
+    --q-primary-700: #D7321C;
+    --q-primary-800: #B72A17;
+    --q-primary-900: #8E2112;
+    --q-primary-1000: #61160C;
+
+    /* Gray */
+    --q-gray-000: #FFFFFF;
+    --q-gray-050: #FBFBFB;
+    --q-gray-100: #F6F6F6;
+    --q-gray-200: #EFEFEF;
+    --q-gray-300: #E5E5E5;
+    --q-gray-400: #D9D9D9;
+    --q-gray-500: #949494;
+    --q-gray-600: #666666;
+    --q-gray-700: #525252;
+    --q-gray-800: #444444;
+    --q-gray-900: #222222;
+    --q-gray-1000: #000000;
+
+    /* Red */
+    --q-red-100: #FF6B5B;
+    --q-red-200: #F15743;
+    --q-red-300: #FD1B0A;
+
+    /* Orange */
+    --q-orange-000: #FEF6F0;
+    --q-orange-100: #FCECE0;
+    --q-orange-200: #FBE9D4;
+    --q-orange-300: #FDE6D4;
+    --q-orange-400: #F58229;
+    --q-orange-500: #FF6F00;
+    --q-orange-600: #FF5B00;
+    --q-orange-700: #D66438;
+    --q-orange-800: #DE6609;
+
+    /* Blue */
+    --q-blue-000: #F4F5FA;
+    --q-blue-100: #F0F5FE;
+    --q-blue-200: #ECF3FC;
+    --q-blue-300: #DEEFF7;
+    --q-blue-400: #6D7CD0;
+    --q-blue-500: #3589F6;
+    --q-blue-600: #306EF4;
+    --q-blue-700: #258FC9;
+    --q-blue-800: #3469B8;
+
+    /* Green */
+    --q-green-000: #F4F9ED;
+    --q-green-100: #F0FCEC;
+    --q-green-200: #E4F1ED;
+    --q-green-300: #98D63C;
+    --q-green-400: #89C236;
+    --q-green-500: #659918;
+    --q-green-600: #49A789;
+    --q-green-700: #3D8A58;
+
+    /* Yellow */
+    --q-yellow-500: #FFC400;
+
+    /* Blue Gray */
+    --q-bluegray-100: #D2D3D8;
+    --q-bluegray-200: #ABB0BC;
+    --q-bluegray-300: #51555B;
+
+    /* Gradient */
+    --q-gradi-primary: linear-gradient(90deg, #F58229 0%, #EF3B24 100%);
+    --q-gradi-ai-01: linear-gradient(90deg, #FC60FA 0%, #73DCF5 37%, #68C2F9 73%, #FC80B7 90%);
+    --q-gradi-ai-02: linear-gradient(90deg, #618BF4 42%, #7116E0 100%);
+    --q-gradi-ai-03: linear-gradient(90deg, #F771E5 0%, #F96EE2 22%, #5153DD 72%, #43D2D2 100%);
+    --q-gradi-ai-04: linear-gradient(90deg, #7189F1 0%, #6C72ED 80%, #959DD2 100%);
+
+    /* Font Size (1rem = 16px) */
+    --q-font-size-display: 3.75rem;
+    /* (60px) */
+    --q-font-size-title-xl: 2.5rem;
+    /* (40px) */
+    --q-font-size-title-l: 2rem;
+    /* (32px) */
+    --q-font-size-title-m: 1.625rem;
+    /* (26px) */
+    --q-font-size-title-s: 1.375rem;
+    /* (22px) */
+    --q-font-size-body-xl: 1.25rem;
+    /* (20px) */
+    --q-font-size-body-l: 1.125rem;
+    /* (18px) */
+    --q-font-size-body-m: 1rem;
+    /* (16px) */
+    --q-font-size-body-s: 0.9375rem;
+    /* (15px) */
+    --q-font-size-caption-l: 0.875rem;
+    /* (14px) */
+    --q-font-size-caption-m: 0.8125rem;
+    /* (13px) */
+    --q-font-size-caption-s: 0.75rem;
+    /* (12px) */
+    --q-font-size-label-l: 0.625rem;
+    /* (10px) */
+    --q-font-size-label-m: 0.5625rem;
+    /* (9px) */
+    --q-font-size-label-s: 0.4375rem;
+    /* (7px) */
+
+    /* Font Weight - https://github.com/orioncactus/pretendard 기준 */
+    --q-font-weight-black: 900;
+    --q-font-weight-extrabold: 800;
+    --q-font-weight-bold: 700;
+    --q-font-weight-semibold: 600;
+    --q-font-weight-medium: 500;
+    --q-font-weight-regular: 400;
+    --q-font-weight-light: 300;
+    --q-font-weight-extralight: 200;
+    --q-font-weight-thin: 100;
+
+    /* Line Height (1rem = 16px) */
+    --q-lh-display-auto: 4.5rem;
+    /* (72px) */
+    --q-lh-title-xl-auto: 3rem;
+    /* (48px) */
+    --q-lh-title-l-auto: 2.375rem;
+    /* (38px) */
+    --q-lh-title-m-auto: 1.9375rem;
+    /* (31px) */
+    --q-lh-title-s-auto: 1.75rem;
+    /* (28px) */
+    --q-lh-body-xl-auto: 1.5rem;
+    /* (24px) */
+    --q-lh-body-xl-reading: 1.625rem;
+    /* (26px) */
+    --q-lh-body-l-auto: 1.3125rem;
+    /* (21px) */
+    --q-lh-body-l-reading: 1.5rem;
+    /* (24px) */
+    --q-lh-body-m-auto: 1.1875rem;
+    /* (19px) */
+    --q-lh-body-m-reading: 1.375rem;
+    /* (22px) */
+    --q-lh-body-s-auto: 1.125rem;
+    /* (18px) */
+    --q-lh-body-s-reading: 1.25rem;
+    /* (20px) */
+    --q-lh-caption-l-auto: 1.0625rem;
+    /* (17px) */
+    --q-lh-caption-l-reading: 1.1875rem;
+    /* (19px) */
+    --q-lh-caption-m-auto: 1rem;
+    /* (16px) */
+    --q-lh-caption-m-reading: 1.125rem;
+    /* (18px) */
+    --q-lh-caption-s-auto: 0.875rem;
+    /* (14px) */
+    --q-lh-caption-s-reading: 1rem;
+    /* (16px) */
+    --q-lh-label-l-auto: 0.75rem;
+    /* (12px) */
+    --q-lh-label-m-auto: 0.6875rem;
+    /* (11px) */
+    --q-lh-label-s-auto: 0.5rem;
+    /* (8px) */
+
+    /* Border Radius */
+    --q-radius-xs-small: 2px;
+    --q-radius-xs-medium: 4px;
+    --q-radius-s-small: 6px;
+    --q-radius-s-medium: 8px;
+    --q-radius-s-large: 10px;
+    --q-radius-m-small: 12px;
+    --q-radius-m-medium: 16px;
+    --q-radius-m-large: 20px;
+    --q-radius-l-small: 32px;
+    --q-radius-l-medium: 40px;
+    --q-radius-xl-small: 80px;
+
+    /* Stroke */
+    --q-stroke-1: 1px;
+    --q-stroke-1-6: 1.6px;
+    --q-stroke-2: 2px;
+    --q-stroke-2-6: 2.6px;
+
+    /* Space / Gap */
+    --q-space-s-small: 2px;
+    --q-space-s-medium: 4px;
+    --q-space-s-large: 6px;
+    --q-space-m-small: 8px;
+    --q-space-m-medium: 12px;
+    --q-space-m-large: 16px;
+    --q-space-l-small: 20px;
+    --q-space-l-medium: 24px;
+    --q-space-l-large: 32px;
+    --q-space-xl-small: 40px;
+    --q-space-xl-medium: 56px;
+    --q-space-xl-large: 64px;
+
+    /* Shadow */
+    --q-shadow-a: 0 4px 16px 0 rgba(0, 0, 0, 0.08);
+    --q-shadow-b: 0 0 4px 0 rgba(0, 0, 0, 0.08);
+    --q-shadow-c: 0 0 0.5px 0 rgba(0, 0, 0, 0.2);
+    --q-shadow-d: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+    --q-shadow-e: 0 -4px 9px 0 rgba(0, 0, 0, 0.06);
+
+    /* Overlay */
+    --q-overlay-a: rgba(0, 0, 0, 0.12);
+    --q-overlay-b: rgba(0, 0, 0, 0.4);
+    --q-overlay-c: rgba(0, 0, 0, 0.6);
+
+    /* Icon Size */
+    --q-icon-size-16: 16px;
+    --q-icon-size-20: 20px;
+    --q-icon-size-24: 24px;
+    --q-icon-size-28: 28px;
+    --q-icon-size-30: 30px;
+    --q-icon-size-32: 32px;
+    --q-icon-size-40: 40px;
+    --q-icon-size-48: 48px;
+    --q-icon-size-56: 56px;
+
+}

@@ -1,0 +1,77 @@
+@charset "utf-8";
+
+.page-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    transform: rotate(0);
+    /* 임시 */
+}
+
+.content {
+    padding: 8px 24px 40px;
+    flex-grow: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    margin: 56px auto 0;
+    background: #fff;
+}
+
+.content-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.fixed-bottom {
+    background-color: #fff;
+    padding: 16px;
+    z-index: 50;
+}
+
+
+
+.dropdown-button {
+    color: #222 !important;
+    background: none !important;
+    height: 24px !important;
+    padding: 0 28px 0 0;
+    position: relative;
+    font-size: 20px;
+}
+
+.dropdown-button::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 24px;
+    background: var(--ico-arrow-down) no-repeat left center/24px;
+    position: absolute;
+    right: 0;
+    top: calc(50% - 12px);
+}
+
+.forms-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}

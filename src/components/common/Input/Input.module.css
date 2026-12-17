@@ -1,0 +1,462 @@
+@charset "utf-8";
+
+.tagify-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.tagify-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #666;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.tagify-header-tit {
+    font-size: 14px;
+    color: #666;
+}
+
+.tagify-input {
+    height: 124px;
+    padding: 14px 6px 10px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.tagify-input:focus-within {
+    border-color: #222;
+}
+
+.tagify-input :global(.tags-input) {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #e0e0e0 transparent;
+}
+
+.tagify-input :global(.tagify) {
+    --placeholder-color-focus: var(--placeholder-color);
+    --tag-bg: #f6f6f6;
+    --tag-hover: #f6f6f6;
+    --tag-text-color: #222;
+    --tag-remove-bg: transparent;
+    --tag-remove-btn-color: #999;
+    --tag-remove-btn-bg: transparent;
+    --tag-remove-btn-bg--hover: transparent;
+    --tag-border-radius: 999px;
+    --tag-pad: 4px 12px;
+    --tag-inset-shadow-size: 0;
+    display: flex;
+    align-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 100%;
+    padding: 0 8px 0 0;
+    border: 0;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    box-sizing: border-box;
+}
+
+.tagify-input :global(.tagify__tag) {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 999px;
+    background: #f6f6f6;
+    padding: 4px 0;
+    margin: 0;
+}
+
+.tagify-input :global(.tagify__tag > div) {
+    padding-right: 4px;
+    font-weight: 700;
+}
+
+.tagify-input :global(.tagify__tag__removeBtn) {
+    width: 16px;
+    height: 16px;
+    margin: 0 16px 0 0;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.tagify-input :global(.tagify__tag__removeBtn::after) {
+    content: '';
+    transition: none;
+    background: var(--ico-delete-x) no-repeat 0 0;
+    background-size: 100%;
+    width: 16px;
+    height: 16px;
+    opacity: 0.5;
+    transform: scale(0.9);
+}
+
+.tagify-input :global(.tagify__tag__removeBtn:hover) {
+    background: transparent;
+    color: var(--tag-remove-btn-color);
+}
+
+.tagify-input :global(.tagify__tag__removeBtn:hover + div > span) {
+    opacity: 1;
+}
+
+.tagify-input :global(.tagify__tag:hover > div::before) {
+    --tag-bg-inset: 0;
+}
+
+.tagify-input :global(.tagify__input) {
+    min-width: 16px;
+    margin: 0;
+    padding: 4px 0;
+    line-height: 26px;
+}
+
+.form-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.form-header label,
+.form-header .label {
+    color: #666;
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+}
+
+.label-action {
+    flex: 0 0 auto;
+}
+
+.form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-control-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.body-action {
+    flex: 0 0 auto;
+}
+
+.inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    width: 100%;
+    height: 56px;
+    padding: 0 18px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.inner[data-has-prefix="true"] {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.inner:focus-within {
+    border-color: #222;
+    box-shadow: 0 0 0 1px #222;
+}
+
+.input {
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding: 0 2px;
+    border: 0;
+    color: #222;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 700;
+    box-sizing: border-box;
+    outline: none;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.input::placeholder {
+    color: #949494;
+    font-weight: 400;
+}
+
+.input:disabled {
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.inner:has(.input:disabled) {
+    background: #f6f6f6;
+}
+
+.prefix {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+.inner .del-action {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.suffix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    margin-left: 8px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inner[data-has-suffix="true"] .input {
+    text-align: right;
+}
+
+.inner .end-action {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 16px;
+}
+
+.error .label {
+    color: #ef3b24;
+}
+
+.error .inner,
+.input-error {
+    box-shadow: 0 0 0 1px #ef3b24;
+    border-color: #ef3b24;
+}
+
+.error-message {
+    margin-top: 4px;
+    color: #ef3b24;
+    font-size: 12px;
+    line-height: 16px;
+    text-indent: 20px;
+}
+
+.autocomplete-input,
+.search-input {
+    position: relative;
+    width: 100%;
+}
+
+.search-input .inner {
+    height: 48px;
+    /* 20261215 검색 아이콘 우측 간격 통일 */
+    padding-right: 20px;
+}
+
+.search-input .end-action>button {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-input .inner input {
+    height: 48px;
+}
+
+.filter-wrap {
+    position: absolute;
+    top: calc(100% + 20px);
+    right: 0;
+    left: 0;
+    z-index: 1100;
+    max-height: 248px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0 0 8px 8px;
+    background: #fff;
+    scrollbar-width: thin;
+    scrollbar-color: #c9c9c9 transparent;
+}
+
+.filter-list {
+    margin: 0;
+    list-style: none;
+}
+
+.filter-item {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-button {
+    display: block;
+    width: 100%;
+    padding: 20px;
+    border: 0;
+    color: #222;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: left;
+    cursor: pointer;
+}
+
+
+.highlight {
+    color: #ef3b24;
+    background: transparent;
+}
+
+.filter-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+    margin: 80px 0 32px;
+    position: relative;
+}
+
+.empty-text {
+    margin-top: 12px;
+}
+
+.find-input {
+    position: relative;
+    width: 100%;
+}
+
+.find-input {
+    min-width: 0;
+}
+
+.find-input .find-btn {
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    color: inherit;
+    background: transparent;
+}
+
+.searchRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.searchRow> :first-child {
+    flex: 1;
+}
+
+.searchRow .filterButton {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    background: #222;
+}
+
+.searchRow input {
+    height: 46px;
+}
+
+.searchRow> :first-child>div {
+    height: 48px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group+.form-group {
+    margin-top: 12px;
+}
+
+.form-group[hidden] {
+    display: none;
+}
+
+.search-filter button>span:first-child {
+    color: #222;
+    font-weight: 700;
+}
+
+.search-result {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.resident-number {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 49px minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+    height: 56px;
+    padding: 0 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.resident-number:focus-within {
+    border-color: #222;
+    box-shadow: 0 0 0 1px #222;
+}
+
+.dash {
+    text-align: center;
+    color: #949494;
+}
+
+.masking-num {
+    position: relative;
+}
+
+.masking-num::after {
+    content: '••••••';
+    position: absolute;
+    left: 17px;
+    top: 16px;
+}

@@ -1,0 +1,251 @@
+@charset "utf-8";
+
+/* 20261215 상단 고정 메뉴: 제목은 App.jsx의 GuideSection에서 자동 연결 */
+/* 20261215 메뉴 클릭 시 애니메이션 없이 즉시 이동 */
+html { scroll-behavior: auto; }
+/* 20261215 우측 하단 고정 TOP 버튼 */
+.guide-top-button {
+    position: fixed;
+    right: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 100;
+    padding: 14px 18px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    color: #222;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+.guide-top-button:hover { background: #f5f5f5; }
+.guide.guide--with-nav { padding-top: 112px; }
+.guide--with-nav .guide__section { scroll-margin-top: 104px; }
+.guide-topnav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: min(calc(100% - 24px), 1120px);
+    min-width: 0;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+.guide-topnav__items {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding: 4px;
+}
+.guide-topnav a {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #444;
+    background: #f5f5f5;
+    font-size: 13px;
+    line-height: 20px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.guide-topnav a:hover, .guide-topnav a:focus-visible {
+    background: #fcece7;
+    color: #c3321f;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+.guide {
+    width: min(100% - 32px, 960px);
+    margin: 0 auto;
+    padding: 56px 0 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.guide__header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guide__eyebrow {
+    color: #e31b23;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.guide__header h1 {
+    font-size: clamp(28px, 5vw, 40px);
+}
+
+.guide__header p {
+    color: #666;
+}
+
+.guide__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.guide__section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.guide__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.guide__section-header h2 {
+    font-size: 20px;
+}
+
+.guide__section-header code {
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: #666;
+    background: #f5f5f5;
+    font-size: 12px;
+}
+
+.guide__sample {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.guide__sample.align_r {
+    justify-content: flex-end;
+}
+
+.guide_btns {
+    display: flex;
+    gap: 24px;
+    flex-direction: column;
+    width: 100%;
+}
+
+.guide_btns__item {
+    display: flex;
+    gap: 24px;
+    /* justify-content: center; */
+    align-items: center;
+}
+
+.flex-dir-column {
+    flex-direction: column !important;
+    align-items: flex-start;
+}
+/* 개발자 가이드 */
+.guide { width: min(100% - 40px, 960px); }
+.guide__section { scroll-margin-top: 24px; min-width: 0; gap: 18px; }
+.guide__section-header a { color: #999; font-size: 22px; text-decoration: none; }
+.guide-intro { padding: 20px 24px; border-left: 3px solid #ef3b24; border-radius: 0 12px 12px 0; background: #faf7f5; line-height: 1.8; }
+.guide-intro strong { color: #222; }
+.guide-intro p { margin-top: 6px; font-size: 14px; }
+.guide-intro code { color: #9c3022; }
+.guide-doc__summary { color: #666; font-size: 14px; line-height: 1.7; }
+.guide-preview__header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.guide-preview__header .guide-label { margin: 0; }
+.guide-usage-button { padding: 8px 14px; border: 1px solid #ddd; border-radius: 8px; color: #333; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.guide-usage-button:hover { border-color: #ef3b24; color: #c3321f; }
+.guide-dialog-overlay { position: fixed; inset: 0; z-index: 2000; background: rgb(0 0 0 / 45%); }
+.guide-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2001; display: flex; flex-direction: column; width: min(960px, calc(100% - 32px)); max-height: calc(100dvh - 48px); border-radius: 16px; background: #fff; color: #222; box-shadow: 0 24px 80px rgb(0 0 0 / 20%); overflow: hidden; }
+.guide-dialog__header { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid #eee; }
+.guide-dialog__header h2 { font-size: 20px; }
+.guide-dialog__close { flex-shrink: 0; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #444; cursor: pointer; }
+.guide-dialog__body { min-height: 0; padding: 24px; overflow-y: auto; overscroll-behavior: contain; }
+.guide-dialog__body > .guide-doc__summary { margin-bottom: 24px; }
+.guide-dialog :is(button, summary, pre, .guide-table-wrap):focus-visible { outline: 2px solid #c3321f; outline-offset: 3px; }
+.guide-preview, .guide-doc { min-width: 0; }
+.guide-preview { padding: 20px; border: 1px solid #eee; border-radius: 12px; background: #fcfcfc; overflow-x: auto; }
+.guide-preview .guide__sample + .guide__sample { margin-top: 16px; }
+.guide-preview .guide__sample > * { max-width: 100%; }
+.guide-label { margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: #777; }
+.guide-table-wrap { overflow-x: auto; border: 1px solid #e8e8e8; border-radius: 10px; }
+.guide-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; line-height: 1.6; }
+.guide-table th, .guide-table td { padding: 12px; border-bottom: 1px solid #eee; vertical-align: top; overflow-wrap: anywhere; }
+.guide-table thead { background: #f6f6f6; color: #555; }
+.guide-table tbody th { width: 36%; font-weight: 500; }
+.guide-table tbody td:nth-child(2) { width: 20%; color: #777; }
+.guide-table small { display: block; margin-top: 5px; color: #777; font-size: 11px; }
+.guide-table tr:last-child > * { border-bottom: 0; }
+.guide-source { margin-top: 16px; border: 1px solid #e8e8e8; border-radius: 10px; overflow: hidden; }
+.guide-source summary { padding: 14px; font-size: 13px; cursor: pointer; overflow-wrap: anywhere; }
+.guide-code { min-width: 0; margin-top: 16px; border-radius: 10px; overflow: hidden; background: #20242c; color: #e7e9ef; }
+.guide-source .guide-code { margin-top: 0; border-radius: 0; }
+.guide-code__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #3d414a; font-size: 12px; }
+.guide-code__bar button { flex-shrink: 0; padding: 6px 10px; color: #fff; border: 1px solid #5b616c; background: #333944; border-radius: 6px; cursor: pointer; }
+.guide-code pre { margin: 0; padding: 18px; max-height: 480px; overflow: auto; font: 12px/1.8 Consolas, monospace; tab-size: 2; white-space: pre; text-align: left; color: #fff; }
+.guide-code pre code { color: #fff; }
+.guide-code__status { padding: 0 16px 10px; color: #c5cfdf; font-size: 12px; }
+.guide-code__status:empty { display: none; }
+.guide-empty { padding: 40px; text-align: center; color: #777; }
+.guide-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.guide a:focus-visible, .guide button:focus-visible, .guide summary:focus-visible, .guide pre:focus-visible, .guide-table-wrap:focus-visible { outline: 2px solid #c3321f; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .guide { width: calc(100% - 24px); padding-top: 28px; gap: 28px; }
+  .guide__section { padding: 16px; }
+  .guide-preview { padding: 12px; }
+  .guide_btns__item { flex-wrap: wrap; gap: 12px; }
+  .guide-intro { padding: 16px; }
+  .guide-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 12px; }
+  .guide-dialog__header, .guide-dialog__body { padding: 16px; }
+}
+
+/* 항상 펼쳐지는 좌측 메뉴 */
+.guide-shell { min-height: 100dvh; }
+.guide-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 100; width: 260px; padding: 28px 16px; overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid #e5e5e5; background: #fafafa; box-sizing: border-box; }
+.guide-sidebar__brand { display: block; padding: 0 12px 24px; color: #c3321f; font-size: 20px; font-weight: 800; text-decoration: none; }
+.guide-sidebar__brand span { display: block; margin-top: 6px; color: #777; font-size: 12px; font-weight: 400; }
+.guide-sidebar__group { padding: 20px 0; border-top: 1px solid #e5e5e5; }
+.guide-sidebar__group h2 { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px; font-weight: 800; }
+.guide-sidebar__group h2 span { color: #999; font-size: 11px; font-weight: 400; }
+.guide-sidebar__group > p { padding: 4px 12px 10px; color: #999; font-size: 11px; }
+.guide-sidebar__group ul { list-style: none; margin: 0; padding: 0; }
+.guide-sidebar__group a { display: block; padding: 8px 12px; border-radius: 6px; color: #555; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; text-decoration: none; }
+.guide-sidebar__group a:hover { background: #eee; }
+.guide-sidebar__group a[aria-current="page"] { color: #c3321f; background: #fcece7; font-weight: 700; }
+.guide-sidebar a:focus-visible { outline: 2px solid #c3321f; outline-offset: -2px; }
+.guide-main { margin-left: 260px; min-width: 0; }
+.guide-main .guide { width: min(100% - 48px, 960px); }
+@media (max-width: 760px) {
+  .guide-sidebar { width: 180px; padding: 20px 8px; }
+  .guide-sidebar__brand { font-size: 16px; }
+  .guide-sidebar__group a { padding: 8px; font-size: 11px; }
+  .guide-main { margin-left: 180px; }
+  .guide-main .guide { width: calc(100% - 24px); }
+  .guide-main .guide__header h1 { font-size: 24px; overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  .guide-sidebar { width: 140px; }
+  .guide-main { margin-left: 140px; }
+  .guide-main .guide__section { padding: 8px; }
+  .guide-preview__header { flex-wrap: wrap; }
+}

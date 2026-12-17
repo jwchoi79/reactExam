@@ -1,0 +1,43 @@
+@charset "utf-8";
+
+/* notice */
+.notice {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+    background: #f6f6f6;
+    border-radius: 16px;
+    gap: 12px;
+}
+
+.notice-tit {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.list-dot {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.list-dot li {
+    font-size: 14px;
+    line-height: 19px;
+    color: #666;
+    padding-left: 10px;
+    position: relative;
+}
+
+.list-dot li::before {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 2px;
+    background-color: #222;
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 7px;
+}

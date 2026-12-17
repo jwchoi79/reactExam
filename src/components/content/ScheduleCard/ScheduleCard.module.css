@@ -1,0 +1,124 @@
+@charset "utf-8";
+
+.scheduleCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+}
+
+.sheduleCard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sheduleCard-date {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 100%;
+}
+
+.sheduleCard-body {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 24px 20px;
+    overflow: hidden;
+}
+
+.shedule-member {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f6f6f6;
+    margin: -24px -20px 0;
+    padding: 24px 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.shedule-member+.shedule-item {
+    margin-top: -16px;
+}
+
+.shedule-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shedule-item+.shedule-item::before {
+    position: absolute;
+    top: -20px;
+    inset-inline: 0;
+    height: 1px;
+    background: #e0e0e0;
+    content: "";
+}
+
+.inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.subject {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 100%;
+}
+
+/* 
+.inner button {
+    margin-right: -10px;
+} */
+
+.shedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shedule-list li {
+    display: flex;
+    align-items: start;
+}
+
+.shedule-list li .tit {
+    flex: 0 0 64px;
+    color: #666;
+    font-size: 15px;
+}
+
+.shedule-list li .txt {
+    flex: 1;
+    color: #222;
+    font-size: 15px;
+    word-break: keep-all;
+}
+
+.no-result {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 24px;
+    text-align: center;
+}
+
+.no-result p {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 700;
+    position: relative;
+    padding-top: 40px;
+}
+
+.no-result .icon {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 16px);
+}

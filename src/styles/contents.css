@@ -1,0 +1,28 @@
+@charset "utf-8";
+
+/* 얼럿 박스타입 */
+.box-type1 {
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.box-type1 dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    width: 100%;
+}
+
+.box-type1 dt {
+    min-width: 49px;
+    font-size: 0.875rem;
+    color: #666;
+    white-space: nowrap;
+}
+
+.box-type1 dd {
+    font-size: 0.875rem;
+    color: #222;
+    word-break: break-all;
+}
