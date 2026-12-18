@@ -1,6 +1,7 @@
 @charset "utf-8";
 
 .mail-toggle-wrap {
+    min-width: 0;
     background: #f6f6f6;
     border-radius: 16px;
     padding: 24px 20px;
@@ -41,14 +42,18 @@
 
 .mail-list li .txt {
     flex: 1;
+    min-width: 0;
     color: #222;
+}
+
+.mail-list li:first-child {
+    padding-right: 24px;
 }
 
 .mail-list li:first-child .txt {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: calc(100% - 96px);
 }
 
 .attach-toggle-wrap {

@@ -23,6 +23,8 @@ import TagifyInputSample from "./samples/TagifyInputSample";
 import DataTableSample from "./samples/DataTableSample";
 import HeaderSample from "./samples/HeaderSample";
 import TypographySample from "./samples/TypographySample";
+import MailLayout from "./components/common/Layout/MailLayout";
+import MailLayout2 from "./components/common/Layout/MailLayout2";
 
 function App() {
 
@@ -97,6 +99,7 @@ function App() {
 
       <GuideSection
         sourceFile="CommonBottomDialogSample.jsx"
+        designFile="BottomDialog.png"
         title="바텀 팝업"
         propRows={[
           ["open", "boolean", "미지정", "부모에서 관리하는 열림 상태"],
@@ -364,6 +367,14 @@ function App() {
         ]}
       >
         <DataTableSample />
+      </GuideSection>
+
+      <GuideSection title="메일페이지" sourceFile="components/common/Layout/MailLayout.jsx">
+        <MailLayout />
+      </GuideSection>
+
+      <GuideSection title="메일페이지2" sourceFile="components/common/Layout/MailLayout2.jsx" designFile="MailLayout2.png">
+        <MailLayout2 />
       </GuideSection>
 
     </GuideNavigation>

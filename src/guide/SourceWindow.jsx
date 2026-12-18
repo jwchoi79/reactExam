@@ -9,12 +9,13 @@ import styles from './SourceWindow.module.css';
 hljs.registerLanguage('xml', xml);
 hljs.registerLanguage('javascript', javascript);
 
-const sources = import.meta.glob('../samples/*.jsx', {
+const sources = import.meta.glob(['../samples/*.jsx', '../components/common/Layout/*.jsx'], {
     eager: true, query: '?raw', import: 'default',
 });
 
-export default function SourceWindow({ title, sourceFile }) {
+export default function SourceWindow({ title, sourceFile, designFile }) {
     const [message, setMessage] = useState('');
+    const sourcePath = sourceFile.includes('/') ? sourceFile : `samples/${sourceFile}`;
 
     function openSource() {
         const sourceWindow = window.open('', '_blank', 'popup=yes,width=1100,height=820,resizable=yes,scrollbars=yes');
@@ -41,11 +42,11 @@ export default function SourceWindow({ title, sourceFile }) {
         const heading = doc.createElement('h1');
         heading.textContent = `${title} 소스보기`;
         const filename = doc.createElement('p');
-        filename.textContent = `samples/${sourceFile} · JSX`;
+        filename.textContent = `${sourcePath} · JSX`;
         header.append(heading, filename);
 
         const main = doc.createElement('main');
-        const source = sources[`../samples/${sourceFile}`];
+        const source = sources[`../${sourcePath}`];
         if (source === undefined) {
             main.textContent = '소스 파일을 찾을 수 없습니다.';
         } else {
@@ -63,6 +64,17 @@ export default function SourceWindow({ title, sourceFile }) {
 
     return (
         <div className={styles.action}>
+            {designFile && (
+                <button
+                    type="button"
+                    className={styles.trigger}
+                    style={{ marginRight: 8 }}
+                    onClick={() => window.open(`${import.meta.env.BASE_URL}${designFile}`, '_blank', 'noopener,noreferrer')}
+                    aria-haspopup="true"
+                >
+                    디자인보기<span className={styles.srOnly}> (새 창)</span>
+                </button>
+            )}
             <button type="button" className={styles.trigger} onClick={openSource} aria-haspopup="true">
                 소스보기<span className={styles.srOnly}> (새 창)</span>
             </button>

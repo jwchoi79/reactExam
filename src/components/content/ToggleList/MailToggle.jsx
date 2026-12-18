@@ -5,10 +5,13 @@ import { ChevronDownIcon } from '@radix-ui/react-icons';
 function MailToggle({
     open,
     openHandler,
+    style,
 }) {
 
     return (
-        <div className={styles["mail-toggle-wrap"]}>
+        <div className={styles["mail-toggle-wrap"]} style={{
+            ...style
+        }}>
             <IconButton variant="borderless" icon={<ChevronDownIcon />} iconSize={24} onClick={openHandler} className={open ? styles.active : ''} aria-expanded={Boolean(open)} />
             <ul className={styles["mail-list"]}>
                 <li>

@@ -3,13 +3,13 @@ import SourceWindow from './SourceWindow';
 
 // 20261215 Render only the props table below the preview.
 // 20261215 제목, 컴포넌트, props 행을 사용하는 곳에서 직접 작성합니다.
-export default function GuideSection({ title, children, propRows = [], id: sectionId, sourceFile }) {
+export default function GuideSection({ title, children, propRows = [], id: sectionId, sourceFile, designFile }) {
   const id = useId();
   return (
     <section id={sectionId} className="guide__section" aria-labelledby={id}>
       <div className="guide__section-header">
         <h2 id={id}>{title}</h2>
-        {sourceFile && <SourceWindow title={title} sourceFile={sourceFile} />}
+        {sourceFile && <SourceWindow title={title} sourceFile={sourceFile} designFile={designFile} />}
       </div>
         <div className="guide-preview">
           <div className="guide-preview__header">

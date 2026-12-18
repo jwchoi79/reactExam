@@ -6,10 +6,13 @@ import { ChevronDownIcon } from '@radix-ui/react-icons';
 function AttachToggle({
     open,
     openHandler,
+    style,
 }) {
 
     return (
-        <div className={styles["attach-toggle-wrap"]}>
+        <div className={styles["attach-toggle-wrap"]} style={{
+            ...style
+        }}>
             <IconButton variant="borderless" icon={<ChevronDownIcon />} iconSize={24} onClick={openHandler} className={open ? styles.active : ''} aria-expanded={Boolean(open)} />
             <div className={styles["attach-wrapper"]}>
                 <div className={styles["attach-header"]}>
